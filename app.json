@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "IrisTracker",
+    "slug": "iris-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "iristracker",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.gabriel.tiago2",
+      "infoPlist": {
+        "NSCameraUsageDescription": "O IrisTracker usa a câmera para detectar e rastrear a íris em tempo real.",
+        "NSPhotoLibraryUsageDescription": "O IrisTracker salva screenshots na sua galeria.",
+        "NSPhotoLibraryAddUsageDescription": "O IrisTracker salva screenshots na sua galeria."
+      }
+    },
+    "android": {
+      "minSdkVersion": 26,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundImage": "./assets/images/icon.png",
+        "monochromeImage": "./assets/images/icon.png"
+      },
+      "package": "com.yourname.iristracker",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "O IrisTracker precisa de acesso à câmera para detectar sua íris.",
+          "enableMicrophonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Permitir acesso para salvar screenshots.",
+          "savePhotosPermission": "Permitir salvar screenshots na galeria.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
